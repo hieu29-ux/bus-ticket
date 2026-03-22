@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mel Bell - Hỗ Trợ</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-background {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #3B82F6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .support-card {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid #3B82F6;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(37, 99, 235, 0.2);
+        }
+        
+        .booking-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .dropdown-menu {
+            transform: translateY(10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .group:hover .dropdown-menu {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-list.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body class="gradient-background min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4 max-w-6xl">
+            <div class="flex items-center">
+                <img src="../images/logo.png" alt="Mel Bell" class="h-14 mr-8 transform hover:scale-105 transition-transform">
+                <button class="md:hidden focus:outline-none" id="menu-toggle">
+                    <i class="fas fa-bars text-blue-600 text-2xl"></i>
+                </button>
+            </div>
+            <ul class="hidden md:flex space-x-8" id="nav-list">
+                <li><a href="/" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TRANG CHỦ</a></li>
+                <li><a href="/routes.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TUYẾN ĐƯỜNG</a></li>
+                <li class="relative group">
+                    <a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors flex items-center">
+                        DỊCH VỤ 
+                        <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </a>
+                    <div class="dropdown-menu absolute bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                        <a href="/transport.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-truck-moving mr-2"></i>Vận Chuyển
+                        </a>
+                        <a href="/book-online.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-ticket-alt mr-2"></i>Đặt Vé Online
+                        </a>
+                        <a href="/support.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all active">
+                            <i class="fas fa-headset mr-2"></i>Hỗ Trợ
+                        </a>
+                    </div>
+                </li>
+                <li><a href="/news.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TIN TỨC</a></li>
+                <li><a href="/contact.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">LIÊN HỆ</a></li>
+                <li id="ticket-link" class="hidden"><a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TRA CỨU VÉ</a></li>
+                <li id="auth-link"><a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors"></a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="/login.html" class="text-blue-600 hover:text-blue-800 transition-colors flex items-center">
+                    <i class="fas fa-user-circle mr-2"></i>
+                    <span id="auth-text">Đăng Nhập</span>
+                </a>
+                <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    <span>Hotline: 1900 2345</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto mt-12 max-w-6xl px-4">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-blue-700 mb-2">HỖ TRỢ KHÁCH HÀNG</h1>
+            <div class="w-24 h-1 bg-blue-500 mx-auto mb-6"></div>
+            <p class="text-gray-600 max-w-2xl mx-auto">Mel Bell luôn sẵn sàng hỗ trợ 24/7 để đảm bảo hành trình của bạn diễn ra suôn sẻ và thoải mái.</p>
+        </div>
+    </section>
+
+    <!-- Support Options Section -->
+    <section class="container mx-auto mb-16 max-w-6xl px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Support Option 1 -->
+            <div class="support-card bg-white p-8 rounded-xl shadow-lg border-2 border-blue-50">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                    <i class="fas fa-phone-alt text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-blue-600 mb-3">Hotline</h3>
+                <p class="text-gray-600 mb-4">Đội ngũ tổng đài viên chuyên nghiệp, sẵn sàng hỗ trợ 24/7.</p>
+                <p class="font-bold text-blue-700 text-xl mb-6">1900 2345</p>
+                <a href="tel:19002345" class="btn-primary text-white py-3 px-6 rounded-lg flex items-center justify-center shadow-md w-full">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    GỌI NGAY
+                </a>
+            </div>
+
+            <!-- Support Option 2 -->
+            <div class="support-card bg-white p-8 rounded-xl shadow-lg border-2 border-blue-50">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                    <i class="fas fa-envelope text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-blue-600 mb-3">Email</h3>
+                <p class="text-gray-600 mb-4">Gửi email cho chúng tôi, câu hỏi của bạn sẽ được phản hồi trong vòng 24 giờ.</p>
+                <p class="font-bold text-blue-700 text-lg mb-6">support@melbell.vn</p>
+                <a href="mailto:support@melbell.vn" class="btn-primary text-white py-3 px-6 rounded-lg flex items-center justify-center shadow-md w-full">
+                    <i class="fas fa-envelope mr-2"></i>
+                    GỬI EMAIL
+                </a>
+            </div>
+
+            <!-- Support Option 3 -->
+            <div class="support-card bg-white p-8 rounded-xl shadow-lg border-2 border-blue-50">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                    <i class="fas fa-comments text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-blue-600 mb-3">Live Chat</h3>
+                <p class="text-gray-600 mb-4">Nhận hỗ trợ tức thì thông qua tính năng live chat trên website và ứng dụng.</p>
+                <p class="font-bold text-blue-700 mb-6">Hoạt động: 6:00 - 22:00</p>
+                <a href="#" class="btn-primary text-white py-3 px-6 rounded-lg flex items-center justify-center shadow-md w-full" id="start-chat">
+                    <i class="fas fa-comments mr-2"></i>
+                    BẮT ĐẦU CHAT
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container mx-auto mb-16 max-w-6xl px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-blue-700 mb-2">CÂU HỎI THƯỜNG GẶP</h2>
+            <div class="w-24 h-1 bg-blue-500 mx-auto mb-6"></div>
+        </div>
+        
+        <div class="bg-white p-8 rounded-xl shadow-lg border-2 border-blue-50">
+            <!-- FAQ Item 1 -->
+            <div class="mb-6 border-b border-gray-200 pb-6">
+                <h3 class="text-xl font-semibold text-blue-600 mb-3 flex items-center">
+                    <i class="fas fa-question-circle mr-2 text-blue-500"></i>
+                    Làm thế nào để đặt vé xe trực tuyến?
+                </h3>
+                <p class="text-gray-600">Bạn có thể đặt vé trực tuyến thông qua website hoặc ứng dụng Mel Bell. Chọn điểm đi, điểm đến, ngày đi và số lượng vé, sau đó thanh toán bằng thẻ hoặc ví điện tử.</p>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="mb-6 border-b border-gray-200 pb-6">
+                <h3 class="text-xl font-semibold text-blue-600 mb-3 flex items-center">
+                    <i class="fas fa-question-circle mr-2 text-blue-500"></i>
+                    Chính sách hoàn/đổi vé như thế nào?
+                </h3>
+                <p class="text-gray-600">Mel Bell cho phép hoàn vé trước 24 giờ so với giờ khởi hành với phí 10%. Đổi vé có thể thực hiện trước 12 giờ so với giờ khởi hành với phí 5%.</p>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="mb-6 border-b border-gray-200 pb-6">
+                <h3 class="text-xl font-semibold text-blue-600 mb-3 flex items-center">
+                    <i class="fas fa-question-circle mr-2 text-blue-500"></i>
+                    Tôi có thể mang bao nhiêu hành lý?
+                </h3>
+                <p class="text-gray-600">Mỗi hành khách được phép mang theo 20kg hành lý miễn phí. Hành lý vượt quá sẽ tính phí theo quy định hiện hành.</p>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div class="mb-6 border-b border-gray-200 pb-6">
+                <h3 class="text-xl font-semibold text-blue-600 mb-3 flex items-center">
+                    <i class="fas fa-question-circle mr-2 text-blue-500"></i>
+                    Làm thế nào để nhận ưu đãi và khuyến mãi?
+                </h3>
+                <p class="text-gray-600">Đăng ký tài khoản trên ứng dụng Mel Bell để nhận thông báo về các chương trình khuyến mãi. Khách hàng thân thiết sẽ nhận được ưu đãi đặc biệt qua email và SMS.</p>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div>
+                <h3 class="text-xl font-semibold text-blue-600 mb-3 flex items-center">
+                    <i class="fas fa-question-circle mr-2 text-blue-500"></i>
+                    Xe có các tiện ích gì cho hành khách?
+                </h3>
+                <p class="text-gray-600">Xe của Mel Bell được trang bị WiFi miễn phí, ổ cắm điện, nước uống, gối và chăn. Xe giường nằm cao cấp còn có màn hình giải trí riêng cho từng hành khách.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="container mx-auto mb-16 max-w-6xl px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="booking-form p-8 rounded-xl shadow-2xl border-2 border-blue-100">
+                <h2 class="text-3xl font-semibold text-blue-600 mb-6 flex items-center">
+                    <i class="fas fa-paper-plane mr-3 text-blue-500"></i>
+                    Gửi Yêu Cầu Hỗ Trợ
+                </h2>
+                <form id="support-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400"></i>
+                            <input type="text" placeholder="Họ và tên" class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all" required>
+                        </div>
+                        <div class="relative">
+                            <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400"></i>
+                            <input type="email" placeholder="Email" class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all" required>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-tag absolute left-3 top-4 text-blue-400"></i>
+                        <select class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all" required>
+                            <option value="" class="text-gray-400">Chọn loại yêu cầu</option>
+                            <option>Đặt vé/Hủy vé</option>
+                            <option>Thông tin chuyến xe</option>
+                            <option>Khiếu nại dịch vụ</option>
+                            <option>Đồ thất lạc</option>
+                            <option>Vấn đề khác</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-comment-alt absolute left-3 top-4 text-blue-400"></i>
+                        <textarea placeholder="Nội dung yêu cầu" class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all h-32" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary text-white py-3 px-6 rounded-lg flex items-center justify-center shadow-md w-full">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        GỬI YÊU CẦU
+                    </button>
+                </form>
+            </div>
+            
+            <div class="flex flex-col justify-center">
+                <h3 class="text-2xl font-semibold text-blue-600 mb-6">Văn Phòng Hỗ Trợ</h3>
+                
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Office 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-2 border-blue-50 hover:border-blue-200 transition-all">
+                        <h4 class="font-semibold text-blue-700 mb-2">Hà Nội</h4>
+                        <p class="text-gray-600 mb-2"><i class="fas fa-map-marker-alt mr-2 text-blue-500"></i>123 Đường Lê Lợi, Quận Hoàn Kiếm, Hà Nội</p>
+                        <p class="text-gray-600 mb-2"><i class="fas fa-clock mr-2 text-blue-500"></i>7:00 - 22:00 (Hàng ngày)</p>
+                        <p class="text-gray-600"><i class="fas fa-phone-alt mr-2 text-blue-500"></i>024 1900 2345</p>
+                    </div>
+                    
+                    <!-- Office 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-2 border-blue-50 hover:border-blue-200 transition-all">
+                        <h4 class="font-semibold text-blue-700 mb-2">Hồ Chí Minh</h4>
+                        <p class="text-gray-600 mb-2"><i class="fas fa-map-marker-alt mr-2 text-blue-500"></i>456 Đường Nguyễn Huệ, Quận 1, TP.HCM</p>
+                        <p class="text-gray-600 mb-2"><i class="fas fa-clock mr-2 text-blue-500"></i>7:00 - 22:00 (Hàng ngày)</p>
+                        <p class="text-gray-600"><i class="fas fa-phone-alt mr-2 text-blue-500"></i>028 1900 2345</p>
+                    </div>
+                    
+                    <!-- Office 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-2 border-blue-50 hover:border-blue-200 transition-all">
+                        <h4 class="font-semibold text-blue-700 mb-2">Đà Nẵng</h4>
+                        <p class="text-gray-600 mb-2"><i class="fas fa-map-marker-alt mr-2 text-blue-500"></i>789 Đường Bạch Đằng, Quận Hải Châu, Đà Nẵng</p>
+                        <p class="text-gray-600 mb-2"><i class="fas fa-clock mr-2 text-blue-500"></i>7:00 - 21:00 (Hàng ngày)</p>
+                        <p class="text-gray-600"><i class="fas fa-phone-alt mr-2 text-blue-500"></i>0236 1900 2345</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-800 to-blue-900 text-white py-12">
+        <div class="container mx-auto max-w-6xl px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <img src="../images/logo.png" alt="Mel Bell" class="h-16 mb-4">
+                    <p class="text-blue-200">Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam với hơn 10 năm kinh nghiệm.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liên Kết</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-blue-200 hover:text-white transition-colors">Trang Chủ</a></li>
+                        <li><a href="/routes.html" class="text-blue-200 hover:text-white transition-colors">Tuyến Đường</a></li>
+                        <li><a href="/news.html" class="text-blue-200 hover:text-white transition-colors">Tin Tức</a></li>
+                        <li><a href="/contact.html" class="text-blue-200 hover:text-white transition-colors">Liên Hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Hỗ Trợ</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Trung Tâm Hỗ Trợ</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Câu Hỏi Thường Gặp</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Chính Sách Bảo Mật</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Điều Khoản Sử Dụng</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liên Hệ</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>123 Đường Lê Lợi, Quận 1, TP.HCM</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>1900 2345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="51383f373e113c343d33343d3d7f273f">[email&#160;protected]</a></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-blue-200">&copy; 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam. Bảo lưu mọi quyền.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-sm">
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Điều Khoản</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Chính Sách</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>

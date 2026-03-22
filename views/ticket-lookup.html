@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mel Bell - Lịch Sử Đặt Vé</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #EBF5FF, #FFFFFF);
+            min-height: 100vh;
+        }
+        .hover-scale:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        .cancel-btn {
+            background-color: #ef4444;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .cancel-btn:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4 max-w-6xl">
+            <div class="flex items-center">
+                <div class="h-12 mr-8 transform hover:scale-105 transition-transform">
+                    <div class="bg-blue-600 text-white p-2 rounded font-bold">MEL BELL</div>
+                </div>
+                <ul class="flex space-x-6" id="nav-list">
+                    <li><a href="/Index.html" class="text-gray-700 hover:text-blue-600 transition-colors">TRANG CHỦ</a></li>
+                    <li><a href="/routes.html" class="text-gray-700 hover:text-blue-600 transition-colors">TUYẾN ĐƯỜNG</a></li>
+                    <li class="relative group">
+                        <a href="#" class="text-gray-700 hover:text-blue-600 transition-colors">
+                            DỊCH VỤ 
+                            <span class="inline-block ml-1">▼</span>
+                        </a>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                            <a href="#van-chuyen" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Vận Chuyển</a>
+                            <a href="/book-online.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Đặt Vé Online</a>
+                            <a href="#ho-tro" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Hỗ Trợ</a>
+                        </div>
+                    </li>
+                    <li><a href="/news.html" class="text-gray-700 hover:text-blue-600 transition-colors">TIN TỨC</a></li>
+                    <li><a href="/contact.html" class="text-gray-700 hover:text-blue-600 transition-colors">LIÊN HỆ</a></li>
+                    <li id="ticket-link" class="hidden"><a href="/ticket-lookup.html" class="text-blue-600 font-bold hover:text-blue-800 transition-colors">LỊCH SỬ ĐẶT VÉ</a></li>
+                    <li id="auth-link"><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors"></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+        <h1 class="text-4xl font-bold text-blue-700 mb-8 text-center">LỊCH SỬ ĐẶT VÉ MEL BELL</h1>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100" id="ticket-list">
+            <h2 class="text-2xl font-semibold text-blue-600 mb-4">Danh sách vé của bạn</h2>
+            <p class="text-gray-600" id="no-tickets">Vui lòng đăng nhập để xem lịch sử đặt vé.</p>
+            <div id="tickets" class="space-y-4 hidden"></div>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="/Index.html" class="text-blue-600 hover:text-blue-800 underline">Quay lại Trang Chủ</a>
+        </div>
+    </main>
+
+    <!-- Section Dịch vụ -->
+    <section class="container mx-auto mt-16 max-w-6xl px-4">
+        <h2 class="text-4xl font-bold text-blue-700 mb-8 text-center">DỊCH VỤ MEL BELL</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Dịch vụ 1: Vận chuyển -->
+            <div id="van-chuyen" class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100 hover:shadow-xl transition-shadow">
+                <h3 class="text-2xl font-semibold text-blue-600">Vận Chuyển</h3>
+                <p class="text-gray-600 mt-2">Dịch vụ vận chuyển nhanh chóng, an toàn trên toàn quốc.</p>
+                <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Tìm hiểu thêm
+                </button>
+            </div>
+
+            <!-- Dịch vụ 2: Đặt vé online -->
+            <div id="dat-ve" class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100 hover:shadow-xl transition-shadow">
+                <h3 class="text-2xl font-semibold text-blue-600">Đặt Vé Online</h3>
+                <p class="text-gray-600 mt-2">Đặt vé dễ dàng, nhận ưu đãi hấp dẫn qua ứng dụng.</p>
+                <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Đặt ngay
+                </button>
+            </div>
+
+            <!-- Dịch vụ 3: Hỗ trợ -->
+            <div id="ho-tro" class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100 hover:shadow-xl transition-shadow">
+                <h3 class="text-2xl font-semibold text-blue-600">Hỗ Trợ Khách Hàng</h3>
+                <p class="text-gray-600 mt-2">Tổng đài 24/7, hỗ trợ nhanh chóng mọi vấn đề.</p>
+                <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Liên hệ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-6 mt-12">
+        <div class="container mx-auto text-center max-w-6xl">
+            <p class="text-sm">© 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam</p>
+            <div class="flex justify-center space-x-6 mt-4 text-sm">
+                <a href="#" class="hover:text-blue-200 transition-colors">Điều Khoản</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Chính Sách</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Liên Hệ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cập nhật trạng thái đăng nhập/đăng xuất
+        function updateAuthStatus() {
+            const token = localStorage.getItem('token');
+            const authLink = document.getElementById('auth-link');
+            const ticketLink = document.getElementById('ticket-link');
+
+            if (token) {
+                ticketLink.classList.remove('hidden');
+                authLink.innerHTML = `<a href="#" id="logout-link" class="text-gray-700 hover:text-blue-600 transition-colors">Đăng Xuất</a>`;
+                document.getElementById('logout-link').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (confirm('Bạn có chắc muốn đăng xuất?')) {
+                        localStorage.removeItem('token');
+                        alert('Đăng xuất thành công!');
+                        window.location.href = '/Index.html';
+                    }
+                });
+            } else {
+                ticketLink.classList.add('hidden');
+                authLink.innerHTML = `<a href="/login.html" id="login-link" class="text-gray-700 hover:text-blue-600 transition-colors">Đăng Nhập</a>`;
+                document.getElementById('login-link').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    simulateLogin();
+                });
+            }
+        }
+
+        // Giả lập đăng nhập để demo
+        function simulateLogin() {
+            localStorage.setItem('token', 'demo_token_123456');
+            console.log('Token stored:', localStorage.getItem('token')); // Debug
+            alert('Đăng nhập thành công!');
+            updateAuthStatus();
+            fetchUserTickets();
+        }
+
+        // Tải lịch sử đặt vé khi trang được mở
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthStatus();
+            fetchUserTickets();
+        });
+
+        // Lấy lịch sử đặt vé từ backend
+        async function fetchUserTickets() {
+            const token = localStorage.getItem('token');
+            const noTickets = document.getElementById('no-tickets');
+            const ticketsDiv = document.getElementById('tickets');
+
+            if (!token) {
+                noTickets.textContent = 'Vui lòng đăng nhập để xem lịch sử đặt vé.';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3001/api/booking/user-tickets', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                console.log('Response status:', response.status); // Debug
+                const data = await response.json();
+                console.log('Response data:', data); // Debug
+
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        noTickets.classList.add('hidden');
+                        ticketsDiv.classList.remove('hidden');
+                        ticketsDiv.innerHTML = '<p class="text-gray-600">Bạn chưa có vé nào.</p>';
+                        return;
+                    }
+                    throw new Error(data.error || 'Không thể tải lịch sử đặt vé');
+                }
+
+                const tickets = data;
+                noTickets.classList.add('hidden');
+                ticketsDiv.classList.remove('hidden');
+
+                if (tickets.length === 0) {
+                    ticketsDiv.innerHTML = '<p class="text-gray-600">Bạn chưa có vé nào.</p>';
+                    return;
+                }
+
+                ticketsDiv.innerHTML = tickets.map(ticket => {
+                    const trip = ticket.trip;
+                    return `
+                        <div class="bg-white p-4 rounded-lg shadow-md border-2 border-blue-100 relative">
+                            <p class="text-gray-600"><strong>Mã vé:</strong> ${ticket._id}</p>
+                            <p class="text-gray-600"><strong>Điểm đi:</strong> ${trip.fromLocation}</p>
+                            <p class="text-gray-600"><strong>Điểm đến:</strong> ${trip.toLocation}</p>
+                            <p class="text-gray-600"><strong>Ngày:</strong> ${new Date(trip.date).toLocaleDateString('vi-VN')}</p>
+                            <p class="text-gray-600"><strong>Thời gian khởi hành:</strong> ${trip.departureTime}</p>
+                            <p class="text-gray-600"><strong>Thời gian đến:</strong> ${trip.arrivalTime}</p>
+                            <p class="text-gray-600"><strong>Ghế:</strong> ${ticket.seatNumber}</p>
+                            <p class="text-gray-600"><strong>Giá vé:</strong> ${ticket.totalPrice.toLocaleString('vi-VN')} VNĐ</p>
+                            <p class="text-gray-600"><strong>Trạng thái:</strong> ${ticket.status}</p>
+                            <p class="text-gray-600"><strong>Thời gian đặt:</strong> ${new Date(ticket.bookingDate).toLocaleString('vi-VN')}</p>
+                            ${ticket.status === 'confirmed' ? `<button class="cancel-btn mt-2" onclick="cancelTicket('${ticket._id}')">Hủy vé</button>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Fetch tickets error:', error);
+                noTickets.classList.add('hidden');
+                ticketsDiv.classList.remove('hidden');
+                ticketsDiv.innerHTML = `<p class="text-red-600">Lỗi: ${error.message}</p>`;
+            }
+        }
+
+        // Hủy vé
+        async function cancelTicket(ticketId) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('Vui lòng đăng nhập để hủy vé!');
+                return;
+            }
+
+            if (confirm('Bạn có chắc muốn hủy vé này?')) {
+                try {
+                    const response = await fetch(`http://localhost:3001/api/booking/cancel/${ticketId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Không thể hủy vé');
+                    }
+
+                    const result = await response.json();
+                    alert(result.message || 'Hủy vé thành công!');
+                    fetchUserTickets();
+                } catch (error) {
+                    console.error('Cancel ticket error:', error);
+                    alert('Lỗi: ' + error.message);
+                }
+            }
+        }
+
+        // Xử lý dropdown "DỊCH VỤ"
+        document.addEventListener('DOMContentLoaded', () => {
+            const serviceLink = document.querySelector('.group > a');
+            const dropdown = document.querySelector('.group > div');
+            const dropdownLinks = document.querySelectorAll('.group > div > a');
+
+            if (serviceLink && dropdown) {
+                serviceLink.addEventListener('mouseover', () => {
+                    dropdown.classList.remove('hidden');
+                });
+
+                serviceLink.addEventListener('mouseleave', () => {
+                    setTimeout(() => {
+                        if (!dropdown.matches(':hover')) {
+                            dropdown.classList.add('hidden');
+                        }
+                    }, 200);
+                });
+
+                dropdown.addEventListener('mouseover', () => {
+                    dropdown.classList.remove('hidden');
+                });
+
+                dropdown.addEventListener('mouseleave', () => {
+                    dropdown.classList.add('hidden');
+                });
+
+                dropdownLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        const href = link.getAttribute('href');
+                        if (href.startsWith('#')) {
+                            e.preventDefault();
+                            const targetId = href.substring(1);
+                            const targetElement = document.getElementById(targetId);
+                            if (targetElement) {
+                                targetElement.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

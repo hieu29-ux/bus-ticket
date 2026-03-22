@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mel Bell - Đăng Nhập</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/Home.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen flex items-center justify-center">
+    <div class="bg-white p-8 rounded-xl shadow-lg border-2 border-blue-100 w-full max-w-md">
+        <h1 class="text-3xl font-bold text-blue-700 text-center mb-6">Đăng Nhập Mel Bell</h1>
+        
+        <form id="login-form" class="space-y-4">
+            <div>
+                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                <input type="email" id="email" name="email" required class="w-full border-2 border-blue-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all" placeholder="Nhập email của bạn">
+            </div>
+            <div>
+                <label for="password" class="block text-gray-700 font-medium mb-2">Mật khẩu</label>
+                <input type="password" id="password" name="password" required class="w-full border-2 border-blue-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all" placeholder="Nhập mật khẩu">
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">Đăng Nhập</button>
+        </form>
+
+        <p class="text-center text-gray-600 mt-4">Chưa có tài khoản? <a href="/register.html" class="text-blue-600 hover:text-blue-800 underline">Đăng ký ngay</a></p>
+        
+        <div id="status-message" class="mt-4 p-3 rounded-lg hidden"></div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const statusMessage = document.getElementById('status-message');
+
+            statusMessage.classList.add('hidden');
+            
+            if (!email || !password) {
+                showMessage('Vui lòng điền đầy đủ email và mật khẩu!', 'error');
+                return;
+            }
+
+            showMessage('Đang xử lý...', 'info');
+
+            try {
+                const response = await fetch('http://localhost:3001/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                console.log('Phản hồi từ API:', data); // Log chi tiết phản hồi
+
+                if (response.ok) {
+                    // Đảm bảo token và role đều có giá trị hợp lệ
+                    if (!data.token || !data.role) {
+                        throw new Error('Thiếu thông tin token hoặc role từ server');
+                    }
+                    
+                    // Lưu token và role vào localStorage
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('userRole', data.role);
+                    
+                    showMessage('Đăng nhập thành công! Đang chuyển hướng...', 'success');
+                    console.log('Vai trò người dùng:', data.role);
+
+                    // Chuyển hướng dựa trên role
+                    setTimeout(() => {
+                        if (data.role === 'admin') {
+                            console.log('Chuyển hướng đến trang admin dashboard');
+                            window.location.href = '/admin/admin-dashboard.html';
+                        } else if (data.role === 'user') {
+                            console.log('Chuyển hướng đến trang người dùng');
+                            window.location.href = '/';
+                        } else {
+                            console.error('Vai trò không xác định:', data.role);
+                            showMessage(`Lỗi: Vai trò người dùng không hợp lệ!`, 'error');
+                        }
+                    }, 1000);
+                } else {
+                    showMessage('Đăng nhập thất bại: ' + (data.error || 'Lỗi không xác định'), 'error');
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+                console.error('Lỗi trong quá trình đăng nhập:', error);
+            }
+        });
+
+        function showMessage(message, type) {
+            const statusMessage = document.getElementById('status-message');
+            statusMessage.textContent = message;
+            statusMessage.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-blue-100', 'text-blue-700', 'bg-green-100', 'text-green-700');
+            switch(type) {
+                case 'error':
+                    statusMessage.classList.add('bg-red-100', 'text-red-700');
+                    break;
+                case 'success':
+                    statusMessage.classList.add('bg-green-100', 'text-green-700');
+                    break;
+                case 'info':
+                default:
+                    statusMessage.classList.add('bg-blue-100', 'text-blue-700');
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

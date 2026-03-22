@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt vé</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <form id="booking-form">
+            <label for="fromLocation">Từ:</label>
+            <select id="fromLocation" name="fromLocation">
+                <!-- Các tùy chọn địa điểm -->
+            </select>
+
+            <label for="toLocation">Đến:</label>
+            <select id="toLocation" name="toLocation">
+                <!-- Các tùy chọn địa điểm -->
+            </select>
+
+            <label for="date">Ngày:</label>
+            <input type="date" id="date" name="date">
+
+            <button id="book-button" type="submit">Đặt vé</button>
+        </form>
+    </div>
+
+    <script>
+        // Kiểm tra đăng nhập trước khi đặt vé (sử dụng API backend)
+        document.getElementById('book-button').addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            // Lấy token từ localStorage (hoặc sessionStorage nếu dùng backend)
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('Vui lòng đăng nhập để đặt vé!');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Gửi yêu cầu đặt vé đến backend
+            try {
+                const formData = {
+                    fromLocation: document.querySelector('#fromLocation').value,
+                    toLocation: document.querySelector('#toLocation').value,
+                    date: document.querySelector('#date').value
+                };
+
+                
+                const response = await fetch('http://localhost:3001/api/book', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    alert('Đặt vé thành công!');
+                } else {
+                    alert('Đặt vé thất bại: ' + data.error);
+                }
+            } catch (error) {
+                alert('Lỗi kết nối: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

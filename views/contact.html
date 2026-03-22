@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mel Bell - Liên Hệ</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-background {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #3B82F6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(37, 99, 235, 0.2);
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .contact-info-card {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid #3B82F6;
+        }
+        
+        .dropdown-menu {
+            transform: translateY(10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .group:hover .dropdown-menu {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-list.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body class="gradient-background min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4 max-w-6xl">
+            <div class="flex items-center">
+                <img src="../images/logo.png" alt="Mel Bell" class="h-14 mr-8 transform hover:scale-105 transition-transform">
+                <button class="md:hidden focus:outline-none" id="menu-toggle">
+                    <i class="fas fa-bars text-blue-600 text-2xl"></i>
+                </button>
+            </div>
+            <ul class="hidden md:flex space-x-8" id="nav-list">
+                <li><a href="/" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TRANG CHỦ</a></li>
+                <li><a href="/routes.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TUYẾN ĐƯỜNG</a></li>
+                <li class="relative group">
+                    <a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors flex items-center">
+                        DỊCH VỤ 
+                        <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </a>
+                    <div class="dropdown-menu absolute bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                        <a href="/transport.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-truck-moving mr-2"></i>Vận Chuyển
+                        </a>
+                        <a href="/book-online.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-ticket-alt mr-2"></i>Đặt Vé Online
+                        </a>
+                        <a href="/support.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-headset mr-2"></i>Hỗ Trợ
+                        </a>
+                    </div>
+                </li>
+                <li><a href="/news.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TIN TỨC</a></li>
+                <li><a href="/contact.html" class="nav-link active text-blue-600 font-bold hover:text-blue-800 transition-colors">LIÊN HỆ</a></li>
+                <li id="ticket-link" class="hidden"><a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TRA CỨU VÉ</a></li>
+                <li id="auth-link"><a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors"></a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4">
+            
+                </a>
+                <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    <span>Hotline: 1900 2345</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto mt-8 max-w-6xl px-4">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-extrabold text-blue-700 mb-4">
+                LIÊN HỆ <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">MEL BELL</span>
+            </h1>
+            <div class="w-24 h-1 bg-blue-500 mx-auto mb-6"></div>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn 24/7. Hãy liên hệ ngay với Mel Bell để được phục vụ tốt nhất.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            <!-- Form liên hệ -->
+            <div class="contact-form p-8 rounded-xl shadow-2xl border-2 border-blue-100">
+                <h2 class="text-3xl font-semibold text-blue-600 mb-6 flex items-center">
+                    <i class="fas fa-paper-plane mr-3 text-blue-500"></i>
+                    Gửi Thông Tin Liên Hệ
+                </h2>
+                <form id="contact-form" class="space-y-6">
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400"></i>
+                        <input type="text" id="name" name="name" placeholder="Họ và tên" class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all" required>
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400"></i>
+                        <input type="email" id="email" name="email" placeholder="Email" class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all" required>
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-phone absolute left-3 top-6 text-blue-400"></i>
+                        <input type="tel" id="phone" name="phone" placeholder="Số điện thoại" class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all">
+                    </div>
+                    <div class="relative">
+                        <i class="fas fa-comment-alt absolute left-3 top-6 text-blue-400"></i>
+                        <textarea id="message" name="message" placeholder="Nội dung liên hệ" rows="4" class="w-full border-2 border-blue-200 p-3 pl-10 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-300 transition-all" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary text-white py-3 px-6 rounded-lg flex items-center justify-center shadow-md w-full">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        GỬI LIÊN HỆ
+                    </button>
+                </form>
+                <div id="status-message" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+            
+            <!-- Thông tin liên hệ -->
+            <div class="space-y-6">
+                <div class="contact-info-card bg-white p-6 rounded-xl shadow-lg border-2 border-blue-50">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-map-marker-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-2">Địa Chỉ</h3>
+                    <p class="text-gray-600">123 Đường Lê Lợi, Quận 1, TP.HCM</p>
+                </div>
+                
+                <div class="contact-info-card bg-white p-6 rounded-xl shadow-lg border-2 border-blue-50">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-phone-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-2">Điện Thoại</h3>
+                    <p class="text-gray-600">Hotline: 1900 2345</p>
+                    <p class="text-gray-600">Hỗ trợ: 028 3456 7890</p>
+                </div>
+                
+                <div class="contact-info-card bg-white p-6 rounded-xl shadow-lg border-2 border-blue-50">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-envelope text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-2">Email</h3>
+                    <p class="text-gray-600"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="173e393138173a323b35323b3b792139">[email&#160;protected]</a></p>
+                    <p class="text-gray-600"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c6f5f3f6f6e9f4f2c6ebe3eae4e3eaeaa8f0e8">[email&#160;protected]</a></p>
+                </div>
+                
+                <div class="contact-info-card bg-white p-6 rounded-xl shadow-lg border-2 border-blue-50">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-clock text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-2">Giờ Làm Việc</h3>
+                    <p class="text-gray-600">Thứ 2 - Thứ 6: 8:00 - 18:00</p>
+                    <p class="text-gray-600">Thứ 7 - Chủ nhật: 8:00 - 12:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bản đồ -->
+    <section class="container mx-auto my-16 max-w-6xl px-4">
+        <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100">
+            <h2 class="text-3xl font-semibold text-blue-600 mb-6 flex items-center">
+                <i class="fas fa-map-marked-alt mr-3 text-blue-500"></i>
+                Vị Trí Của Chúng Tôi
+            </h2>
+            <div class="w-full h-96 rounded-lg overflow-hidden">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4241674197735!2d106.69130237460242!3d10.776969089385992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4670702e31%3A0xa5777fb3a5bb4888!2zMTIzIMSQLiBMw6ogTOG7o2ksIELhur9uIE5naMOpLCBRdeG6rW4gMSwgVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5oLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1710931585637!5m2!1svi!2s" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kênh liên hệ khác -->
+    <section class="container mx-auto mb-16 max-w-6xl px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-blue-700">KẾT NỐI VỚI CHÚNG TÔI</h2>
+            <div class="w-24 h-1 bg-blue-500 mx-auto mt-4 mb-6"></div>
+            <p class="text-gray-600 max-w-2xl mx-auto">Theo dõi Mel Bell trên các kênh mạng xã hội để cập nhật tin tức và ưu đãi mới nhất.</p>
+        </div>
+        
+        <div class="flex flex-wrap justify-center items-center gap-6">
+            <a href="#" class="bg-white p-6 rounded-lg shadow-md w-64 flex flex-col items-center transition-transform transform hover:scale-105 border-2 border-blue-50">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                    <i class="fab fa-facebook-f text-blue-600 text-2xl"></i>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-blue-700 font-bold text-lg mb-1">Facebook</h3>
+                    <p class="text-gray-600 text-sm">@MelBellVietnam</p>
+                </div>
+            </a>
+            
+            <a href="#" class="bg-white p-6 rounded-lg shadow-md w-64 flex flex-col items-center transition-transform transform hover:scale-105 border-2 border-blue-50">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                    <i class="fab fa-instagram text-blue-600 text-2xl"></i>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-blue-700 font-bold text-lg mb-1">Instagram</h3>
+                    <p class="text-gray-600 text-sm">@MelBell_VN</p>
+                </div>
+            </a>
+            
+            <a href="#" class="bg-white p-6 rounded-lg shadow-md w-64 flex flex-col items-center transition-transform transform hover:scale-105 border-2 border-blue-50">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                    <i class="fab fa-youtube text-blue-600 text-2xl"></i>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-blue-700 font-bold text-lg mb-1">YouTube</h3>
+                    <p class="text-gray-600 text-sm">Mel Bell Vietnam</p>
+                </div>
+            </a>
+            
+            <a href="#" class="bg-white p-6 rounded-lg shadow-md discord w-64 flex flex-col items-center transition-transform transform hover:scale-105 border-2 border-blue-50">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                    <i class="fab fa-tiktok text-blue-600 text-2xl"></i>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-blue-700 font-bold text-lg mb-1">TikTok</h3>
+                    <p class="text-gray-600 text-sm">@melbell_vietnam</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-800 to-blue-900 text-white py-12">
+        <div class="container mx-auto max-w-6xl px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <img src="../images/logo.png" alt="Mel Bell" class="h-16 mb-4">
+                    <p class="text-blue-200">Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam với hơn 10 năm kinh nghiệm.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liên Kết</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-blue-200 hover:text-white transition-colors">Trang Chủ</a></li>
+                        <li><a href="/routes.html" class="text-blue-200 hover:text-white transition-colors">Tuyến Đường</a></li>
+                        <li><a href="/news.html" class="text-blue-200 hover:text-white transition-colors">Tin Tức</a></li>
+                        <li><a href="/contact.html" class="text-blue-200 hover:text-white transition-colors">Liên Hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Hỗ Trợ</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Trung Tâm Hỗ Trợ</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Câu Hỏi Thường Gặp</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Chính Sách Bảo Mật</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Điều Khoản Sử Dụng</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liên Hệ</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>123 Đường Lê Lợi, Quận 1, TP.HCM</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>1900 2345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="52b7b0b9b2b7b0b0b2bfb7beb4b3b3bebebc12">[email&#160;protected]</a></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-blue-200">&copy; 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam. Bảo lưu mọi quyền.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-sm">
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Điều Khoản</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Chính Sách</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+<script>
+    document.getElementById('contact-form').addEventListener('submit', async function(event) {
+        event.preventDefault(); // Ngăn form reload trang mặc định
+
+        // Lấy dữ liệu từ form
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            message: document.getElementById('message').value
+        };
+
+        // Hiển thị thông báo trạng thái
+        const statusMessage = document.getElementById('status-message');
+        statusMessage.classList.remove('hidden');
+
+        try {
+            // Gửi dữ liệu đến API (Cập nhật cổng thành 3001)
+            const response = await fetch('http://localhost:3001/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                statusMessage.textContent = result.message || 'Gửi liên hệ thành công!';
+                statusMessage.classList.add('bg-green-100', 'text-green-700');
+                statusMessage.classList.remove('bg-red-100', 'text-red-700');
+                document.getElementById('contact-form').reset(); // Xóa form sau khi gửi
+            } else {
+                throw new Error(result.message || 'Có lỗi xảy ra khi gửi.');
+            }
+        } catch (error) {
+            statusMessage.textContent = error.message || 'Đã xảy ra lỗi, vui lòng thử lại!';
+            statusMessage.classList.add('bg-red-100', 'text-red-700');
+            statusMessage.classList.remove('bg-green-100', 'text-green-700');
+        }
+    });
+</script>
+</body>
+</html>

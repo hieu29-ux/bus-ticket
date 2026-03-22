@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4 max-w-6xl">
+            <div class="flex items-center">
+                <img src="/images/logo.png" alt="Mel Bell Logo" class="h-12 mr-8 transform hover:scale-105 transition-transform">
+                <ul class="flex space-x-6">
+                    <li><a href="/admin/index.html" class="text-gray-700 hover:text-blue-600 font-bold">Dashboard</a></li>
+                    <li><a href="/admin/admin-trips.html" class="text-gray-700 hover:text-blue-600">Chuyến Xe</a></li>
+                    <li><a href="/admin/admin-tickets.html" class="text-gray-700 hover:text-blue-600">Vé</a></li>
+                    <li><a href="/admin/admin-users.html" class="text-gray-700 hover:text-blue-600">Người Dùng</a></li>
+                    <li><a href="/admin/admin-bookings.html" class="text-gray-700 hover:text-blue-600">Đặt Vé</a></li>
+                    <li id="auth-link"><a href="#" onclick="logout()" class="text-gray-700 hover:text-blue-600">Đăng Xuất</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+        <h1 class="text-4xl font-bold text-blue-700 mb-8 text-center">ADMIN DASHBOARD</h1>
+
+        <!-- Cards điều hướng -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card Quản lý Chuyến Xe -->
+            <a href="/admin/admin-trips.html" class="card bg-white rounded-lg shadow-md p-6 text-center">
+                <h2 class="text-xl font-semibold text-blue-700 mb-2">Quản Lý Chuyến Xe</h2>
+                <p class="text-gray-600">Thêm, sửa, xóa các chuyến xe</p>
+            </a>
+
+            <!-- Card Quản lý Vé -->
+            <a href="/admin/admin-tickets.html" class="card bg-white rounded-lg shadow-md p-6 text-center">
+                <h2 class="text-xl font-semibold text-blue-700 mb-2">Quản Lý Vé</h2>
+                <p class="text-gray-600">Xem và hủy vé đã đặt</p>
+            </a>
+
+            <!-- Card Quản lý Người Dùng -->
+            <a href="/admin/admin-users.html" class="card bg-white rounded-lg shadow-md p-6 text-center">
+                <h2 class="text-xl font-semibold text-blue-700 mb-2">Quản Lý Người Dùng</h2>
+                <p class="text-gray-600">Xem và xóa người dùng</p>
+            </a>
+
+            <!-- Card Quản lý Đặt Vé -->
+            <a href="/admin/admin-bookings.html" class="card bg-white rounded-lg shadow-md p-6 text-center">
+                <h2 class="text-xl font-semibold text-blue-700 mb-2">Quản Lý Đặt Vé</h2>
+                <p class="text-gray-600">Xem và xóa các lượt đặt vé</p>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-6 mt-12">
+        <div class="container mx-auto text-center max-w-6xl">
+            <p class="text-sm">© 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tạm thời bỏ qua phần đăng nhập, chỉ xử lý đăng xuất đơn giản
+        function logout() {
+            if (confirm('Bạn có chắc muốn đăng xuất?')) {
+                localStorage.removeItem('token');
+                alert('Đã đăng xuất thành công!');
+                window.location.href = '/login.html';
+            }
+        }
+    </script>
+</body>
+</html>

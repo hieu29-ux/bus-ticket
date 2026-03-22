@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mel Bell - Tuyến Đường</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-background {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #3B82F6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .dropdown-menu {
+            transform: translateY(10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .group:hover .dropdown-menu {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(37, 99, 235, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-list.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body class="gradient-background min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4 max-w-6xl">
+            <div class="flex items-center">
+                <img src="../images/logo.png" alt="Mel Bell" class="h-14 mr-8 transform hover:scale-105 transition-transform">
+                <button class="md:hidden focus:outline-none" id="menu-toggle">
+                    <i class="fas fa-bars text-blue-600 text-2xl"></i>
+                </button>
+            </div>
+            <ul class="hidden md:flex space-x-8 nav-list" id="nav-list">
+                <li><a href="/" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TRANG CHỦ</a></li>
+                <li><a href="/routes.html" class="nav-link active text-blue-600 font-bold hover:text-blue-800 transition-colors">TUYẾN ĐƯỜNG</a></li>
+                <li class="relative group">
+                    <a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors flex items-center">
+                        DỊCH VỤ 
+                        <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </a>
+                    <div class="dropdown-menu absolute bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                        <a href="/transport.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-truck-moving mr-2"></i>Vận Chuyển
+                        </a>
+                        <a href="/book-online.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-ticket-alt mr-2"></i>Đặt Vé Online
+                        </a>
+                        <a href="/support.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-headset mr-2"></i>Hỗ Trợ
+                        </a>
+                    </div>
+                </li>
+                <li><a href="/news.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TIN TỨC</a></li>
+                <li><a href="/contact.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">LIÊN HỆ</a></li>
+                <li id="ticket-link" class="hidden"><a href="/ticket-lookup.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">TRA CỨU VÉ</a></li>
+                <li id="auth-link"><a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors"></a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="/login.html" class="text-blue-600 hover:text-blue-800 transition-colors flex items-center">
+                    <i class="fas fa-user-circle mr-2"></i>
+                    <span id="auth-text">Đăng Nhập</span>
+                </a>
+                <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    <span>Hotline: 1900 2345</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+        <section class="text-center mb-16">
+            <h1 class="text-4xl font-bold text-blue-700 mb-4">TUYẾN ĐƯỜNG MEL BELL</h1>
+            <div class="w-24 h-1 bg-blue-500 mx-auto"></div>
+            <p class="text-gray-600 mt-6 max-w-2xl mx-auto">Xem danh sách các tuyến đường phổ biến của Mel Bell, đảm bảo hành trình an toàn và tiện lợi.</p>
+        </section>
+
+        <div class="bg-white p-8 rounded-xl shadow-lg border-2 border-blue-100">
+            <h2 class="text-2xl font-semibold text-blue-600 mb-4">Danh sách tuyến đường</h2>
+            <p class="text-gray-600 mb-6">Khám phá các tuyến đường mà Mel Bell phục vụ trên toàn quốc.</p>
+            <ul id="routes-list" class="mt-4 space-y-4">
+                <li class="bg-gray-100 p-4 rounded-lg" data-loading="true">Đang tải dữ liệu...</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="/" class="btn-primary text-white py-3 px-6 rounded-lg inline-flex items-center shadow-md">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Quay lại Trang Chủ
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-800 to-blue-900 text-white py-12 mt-16">
+        <div class="container mx-auto max-w-6xl px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <img src="../images/logo.png" alt="Mel Bell" class="h-16 mb-4">
+                    <p class="text-blue-200">Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam với hơn 10 năm kinh nghiệm.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-blue-200 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liên Kết</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-blue-200 hover:text-white transition-colors">Trang Chủ</a></li>
+                        <li><a href="/routes.html" class="text-blue-200 hover:text-white transition-colors">Tuyến Đường</a></li>
+                        <li><a href="/news.html" class="text-blue-200 hover:text-white transition-colors">Tin Tức</a></li>
+                        <li><a href="/contact.html" class="text-blue-200 hover:text-white transition-colors">Liên Hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Hỗ Trợ</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Trung Tâm Hỗ Trợ</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Câu Hỏi Thường Gặp</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Chính Sách Bảo Mật</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors">Điều Khoản Sử Dụng</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Liên Hệ</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>123 Đường Lê Lợi, Quận 1, TP.HCM</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>1900 2345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span><a href="mailto:support@melbell.vn" class="text-blue-200 hover:text-white">support@melbell.vn</a></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-blue-200">&copy; 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam. Bảo lưu mọi quyền.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-sm">
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Điều Khoản</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Chính Sách</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle menu on mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const navList = document.getElementById('nav-list');
+        if (menuToggle && navList) {
+            menuToggle.addEventListener('click', () => {
+                navList.classList.toggle('active');
+            });
+        }
+
+        // Cập nhật liên kết đăng nhập/đăng xuất và hiển thị/ẩn "TRA CỨU VÉ"
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            const authLink = document.getElementById('auth-link');
+            const authText = document.getElementById('auth-text');
+            const ticketLink = document.getElementById('ticket-link');
+
+            if (token) {
+                ticketLink.classList.remove('hidden');
+                authLink.innerHTML = `<a href="#" class="nav-link text-gray-700 hover:text-blue-600 transition-colors" id="logout-link">Đăng Xuất</a>`;
+                authText.textContent = 'Đăng Xuất';
+            } else {
+                ticketLink.classList.add('hidden');
+                authLink.innerHTML = `<a href="/login.html" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Đăng Nhập</a>`;
+                authText.textContent = 'Đăng Nhập';
+            }
+
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    if (confirm('Bạn có chắc muốn đăng xuất?')) {
+                        localStorage.removeItem('token');
+                        alert('Đã đăng xuất thành công!');
+                        window.location.href = '/';
+                    }
+                });
+            }
+        });
+
+        // Tải danh sách tuyến đường từ API
+        async function fetchRoutes() {
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/routes', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token') || ''}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    displayRoutes(data);
+                } else {
+                    console.error('Lỗi khi tải tuyến đường:', data.error);
+                    document.getElementById('routes-list').innerHTML = '<li class="bg-gray-100 p-4 rounded-lg text-red-600">Không thể tải danh sách tuyến đường. Vui lòng thử lại sau.</li>';
+                }
+            } catch (error) {
+                console.error('Lỗi kết nối:', error);
+                document.getElementById('routes-list').innerHTML = '<li class="bg-gray-100 p-4 rounded-lg text-red-600">Lỗi kết nối. Vui lòng kiểm tra mạng.</li>';
+            }
+        }
+
+        function displayRoutes(routes) {
+            const routesList = document.getElementById('routes-list');
+            routesList.innerHTML = '';
+            if (!routes || routes.length === 0) {
+                routesList.innerHTML = '<li class="bg-gray-100 p-4 rounded-lg">Không có tuyến đường nào.</li>';
+                return;
+            }
+            routes.forEach(route => {
+                const li = document.createElement('li');
+                li.className = 'bg-gray-100 p-4 rounded-lg';
+                li.textContent = `${route.fromLocation} - ${route.toLocation} (Khoảng cách: ${route.distance} km, Thời gian: ${route.estimatedTime} giờ)`;
+                routesList.appendChild(li);
+            });
+        }
+
+        // Gọi hàm tải tuyến đường khi trang được tải
+        fetchRoutes();
+    </script>
+</body>
+</html>

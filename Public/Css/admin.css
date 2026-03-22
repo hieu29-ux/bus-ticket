@@ -1,0 +1,4 @@
+/* Thêm style tùy chỉnh cho giao diện admin */
+.bg-blue-100 { background-color: #dbeafe; }
+.text-blue-600 { color: #2563eb; }
+.hover\:bg-blue-700:hover { background-color: #1d4ed8; }

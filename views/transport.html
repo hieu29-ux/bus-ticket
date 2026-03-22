@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mel Bell - Vận Chuyển</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/Home.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4 max-w-6xl">
+            <div class="flex items-center">
+                <img src="/images/logo.png" alt="Mel Bell This Mad Dono" class="h-12 mr-8 transform hover:scale-105 transition-transform">
+                <ul class="flex space-x-6">
+                    <li><a href="/" class="text-gray-700 hover:text-blue-600 transition-colors">TRANG CHỦ</a></li>
+                    <li><a href="/routes.html" class="text-gray-700 hover:text-blue-600 transition-colors">TUYẾN ĐƯỜNG</a></li>
+                    <li class="relative group">
+                        <a href="#" class="text-blue-600 font-bold hover:text-blue-800 transition-colors">
+                            DỊCH VỤ 
+                            <span class="inline-block ml-1">▼</span>
+                        </a>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                            <a href="/transport.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Vận Chuyển</a>
+                            <a href="/book-online.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Đặt Vé Online</a>
+                            <a href="/support.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Hỗ Trợ</a>
+                        </div>
+                    </li>
+                    <li><a href="/news.html" class="text-gray-700 hover:text-blue-600 transition-colors">TIN TỨC</a></li>
+                    <li><a href="/contact.html" class="text-gray-700 hover:text-blue-600 transition-colors">LIÊN HỆ</a></li>
+                    <li id="ticket-link" class="hidden"><a href="/ticket-lookup.html" class="text-gray-700 hover:text-blue-600 transition-colors">TRA CỨU VÉ</a></li>
+                    <li id="auth-link"><a href="/login.html" class="text-gray-700 hover:text-blue-600 transition-colors">Đăng Nhập</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+        <h1 class="text-4xl font-bold text-blue-700 mb-8 text-center">DỊCH VỤ VẬN CHUYỂN MEL BELL</h1>
+        
+        <div class="bg-white p-8 rounded-xl shadow-lg border-2 border-blue-100">
+            <h2 class="text-2xl font-semibold text-blue-600">Vận chuyển nhanh chóng, an toàn</h2>
+            <p class="text-gray-600 mt-2">Mel Bell cung cấp dịch vụ vận chuyển hàng hóa và hành khách trên toàn quốc với đội xe hiện đại và đội ngũ tài xế chuyên nghiệp.</p>
+            
+            <ul class="mt-4 space-y-4">
+                <li class="bg-gray-100 p-4 rounded-lg">Thời gian giao hàng nhanh chóng</li>
+                <li class="bg-gray-100 p-4 rounded-lg">Đảm bảo an toàn tuyệt đối</li>
+                <li class="bg-gray-100 p-4 rounded-lg">Hỗ trợ 24/7</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="/" class="text-blue-600 hover:text-blue-800 underline">Quay lại Trang Chủ</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-6 mt-12">
+        <div class="container mx-auto text-center max-w-6xl">
+            <p class="text-sm">© 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam</p>
+            <div class="flex justify-center space-x-6 mt-4 text-sm">
+                <a href="#" class="hover:text-blue-200 transition-colors">Điều Khoản</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Chính Sách</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Liên Hệ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cập nhật liên kết đăng nhập/đăng xuất và hiển thị/ẩn "TRA CỨU VÉ"
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            const authLink = document.getElementById('auth-link');
+            const ticketLink = document.getElementById('ticket-link');
+
+            if (token) {
+                ticketLink.classList.remove('hidden');
+                authLink.innerHTML = `<a href="#" class="text-gray-700 hover:text-blue-600 transition-colors" id="logout-link">Đăng Xuất</a>`;
+            } else {
+                ticketLink.classList.add('hidden');
+                authLink.innerHTML = `<a href="/login.html" class="text-gray-700 hover:text-blue-600 transition-colors">Đăng Nhập</a>`;
+            }
+
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    if (confirm('Bạn có chắc muốn đăng xuất?')) {
+                        localStorage.removeItem('token');
+                        alert('Đã đăng xuất thành công!');
+                        window.location.href = '/';
+                    }
+                });
+            }
+
+            // JavaScript để cuộn đến các mục dịch vụ khi hover vào "DỊCH VỤ"
+            const serviceLink = document.querySelector('nav .group a');
+            const dropdown = document.querySelector('nav .group div');
+            const dropdownLinks = document.querySelectorAll('nav .group div a');
+            let timeoutId = null;
+
+            if (serviceLink && dropdown) {
+                serviceLink.addEventListener('mouseover', () => {
+                    clearTimeout(timeoutId);
+                    dropdown.classList.remove('hidden');
+                });
+
+                dropdown.addEventListener('mouseover', () => {
+                    clearTimeout(timeoutId);
+                });
+
+                serviceLink.addEventListener('mouseleave', () => {
+                    timeoutId = setTimeout(() => {
+                        dropdown.classList.add('hidden');
+                    }, 300);
+                });
+
+                dropdown.addEventListener('mouseleave', () => {
+                    timeoutId = setTimeout(() => {
+                        dropdown.classList.add('hidden');
+                    }, 300);
+                });
+
+                dropdownLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        const href = link.getAttribute('href');
+                        if (href && !href.startsWith('#')) {
+                            window.location.href = href;
+                        }
+                    });
+                });
+            }
+        });
+        // JavaScript để cuộn đến các mục dịch vụ khi hover vào "DỊCH VỤ" và cho phép nhấp vào liên kết
+        const serviceLink = document.querySelector('nav .group a');
+            const dropdown = document.querySelector('nav .group div');
+            const dropdownLinks = document.querySelectorAll('nav .group div a');
+            let timeoutId = null;
+
+            if (serviceLink && dropdown) {
+                // Hiển thị dropdown khi hover vào "DỊCH VỤ"
+                serviceLink.addEventListener('mouseover', () => {
+                    clearTimeout(timeoutId); // Xóa timeout nếu có
+                    dropdown.classList.remove('hidden');
+                });
+
+                // Hiển thị dropdown khi hover vào các liên kết trong dropdown
+                dropdown.addEventListener('mouseover', () => {
+                    clearTimeout(timeoutId); // Giữ dropdown hiển thị khi hover vào dropdown
+                });
+
+                // Ẩn dropdown sau 300ms khi chuột rời khỏi "DỊCH VỤ" và dropdown
+                serviceLink.addEventListener('mouseleave', () => {
+                    timeoutId = setTimeout(() => {
+                        dropdown.classList.add('hidden');
+                    }, 300); // Độ trễ 300ms
+                });
+
+                dropdown.addEventListener('mouseleave', () => {
+                    timeoutId = setTimeout(() => {
+                        dropdown.classList.add('hidden');
+                    }, 300); // Độ trễ 300ms
+                });
+
+                // Cuộn đến mục dịch vụ khi hover vào các liên kết trong dropdown
+                dropdownLinks.forEach(link => {
+                    link.addEventListener('mouseover', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href').substring(1); // Lấy id từ href (ví dụ: "van-chuyen")
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+
+                    // Cho phép nhấp vào liên kết để chuyển hướng (nếu cần)
+                    link.addEventListener('click', (e) => {
+                        const href = link.getAttribute('href');
+                        if (href && !href.startsWith('#')) {
+                            window.location.href = href; // Chuyển hướng nếu liên kết không phải là # (ví dụ: transport.html, book-online.html, support.html)
+                        }
+                    });
+                });
+            } else {
+                console.warn('Không tìm thấy phần tử "DỊCH VỤ" hoặc dropdown.');
+            }
+        
+    </script>
+</body>
+</html>

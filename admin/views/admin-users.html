@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản lý Người Dùng</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen">
+    <!-- Header tương tự -->
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+        <h1 class="text-4xl font-bold text-blue-700 mb-8 text-center">QUẢN LÝ NGƯỜI DÙNG</h1>
+        <div class="table-container bg-white rounded-lg shadow-md">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên</th>
+                        <th>Email</th>
+                        <th>Vai Trò</th>
+                        <th>Ngày Tạo</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+            </table>
+        </div>
+    </main>
+    <!-- Footer tương tự -->
+    <script>
+        async function fetchUsers() {
+            const token = localStorage.getItem('token');
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/users', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const users = await response.json();
+                if (response.ok) {
+                    displayUsers(users);
+                } else {
+                    alert('Lỗi: ' + users.error);
+                }
+            } catch (error) {
+                alert('Lỗi kết nối: ' + error.message);
+            }
+        }
+
+        function displayUsers(users) {
+            const tableBody = document.getElementById('users-table-body');
+            tableBody.innerHTML = '';
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user._id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td>${new Date(user.createdAt).toLocaleDateString('vi-VN')}</td>
+                    <td class="action-buttons">
+                        <button onclick="deleteUser('${user._id}')" class="bg-red-500 text-white hover:bg-red-600">Xóa</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Bạn có chắc muốn xóa người dùng này?')) return;
+            const token = localStorage.getItem('token');
+            try {
+                const response = await fetch(`http://localhost:3001/api/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    alert('Xóa người dùng thành công!');
+                    fetchUsers();
+                } else {
+                    alert('Xóa thất bại: ' + data.error);
+                }
+            } catch (error) {
+                alert('Lỗi kết nối: ' + error.message);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchUsers);
+    </script>
+</body>
+</html>

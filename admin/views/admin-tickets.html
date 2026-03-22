@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản lý Vé</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* Tương tự admin-trips */
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen">
+    <!-- Header tương tự admin-trips -->
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+        <h1 class="text-4xl font-bold text-blue-700 mb-8 text-center">QUẢN LÝ VÉ</h1>
+        <div class="table-container bg-white rounded-lg shadow-md">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Vé</th>
+                        <th>Người Dùng</th>
+                        <th>Chuyến Xe</th>
+                        <th>Số Ghế</th>
+                        <th>Trạng Thái</th>
+                        <th>Tổng Giá</th>
+                        <th>Ngày Đặt</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="tickets-table-body"></tbody>
+            </table>
+        </div>
+    </main>
+    <!-- Footer tương tự -->
+    <script>
+        async function fetchTickets() {
+            const token = localStorage.getItem('token');
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/tickets', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const tickets = await response.json();
+                if (response.ok) {
+                    displayTickets(tickets);
+                } else {
+                    alert('Lỗi: ' + tickets.error);
+                }
+            } catch (error) {
+                alert('Lỗi kết nối: ' + error.message);
+            }
+        }
+
+        function displayTickets(tickets) {
+            const tableBody = document.getElementById('tickets-table-body');
+            tableBody.innerHTML = '';
+            tickets.forEach(ticket => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${ticket._id}</td>
+                    <td>${ticket.user.name}</td>
+                    <td>${ticket.trip.fromLocation} - ${ticket.trip.toLocation}</td>
+                    <td>${ticket.seatNumber}</td>
+                    <td>${ticket.status}</td>
+                    <td>${ticket.totalPrice.toLocaleString('vi-VN')} đ</td>
+                    <td>${new Date(ticket.bookingDate).toLocaleDateString('vi-VN')}</td>
+                    <td class="action-buttons">
+                        <button onclick="cancelTicket('${ticket._id}')" class="bg-red-500 text-white hover:bg-red-600">Hủy</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function cancelTicket(ticketId) {
+            if (!confirm('Bạn có chắc muốn hủy vé này?')) return;
+            const token = localStorage.getItem('token');
+            try {
+                const response = await fetch(`http://localhost:3001/api/admin/tickets/${ticketId}/cancel`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    alert('Hủy vé thành công!');
+                    fetchTickets();
+                } else {
+                    alert('Hủy thất bại: ' + data.error);
+                }
+            } catch (error) {
+                alert('Lỗi kết nối: ' + error.message);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchTickets);
+    </script>
+</body>
+</html>

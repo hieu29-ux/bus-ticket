@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mel Bell - Dịch Vụ</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Home.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center p-4 max-w-6xl">
+            <div class="flex items-center">
+                <img src="../images/logo.png" alt="Mel Bell This Mad Dono" class="h-12 mr-8 transform hover:scale-105 transition-transform">
+                <ul class="flex space-x-6">
+                    <li><a href="Index.html" class="text-gray-700 hover:text-blue-600 transition-colors">TRANG CHỦ</a></li>
+                    <li><a href="routes.html" class="text-gray-700 hover:text-blue-600 transition-colors">TUYẾN ĐƯỜNG</a></li>
+                    <li class="relative group">
+                        <a href="#" class="text-blue-600 font-bold hover:text-blue-800 transition-colors">
+                            DỊCH VỤ 
+                            <span class="inline-block ml-1">▼</span>
+                        </a>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                            <a href="#van-chuyen" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Vận Chuyển</a>
+                            <a href="#dat-ve" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Đặt Vé Online</a>
+                            <a href="#ho-tro" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Hỗ Trợ</a>
+                        </div>
+                    </li>
+                    <li><a href="news.html" class="text-gray-700 hover:text-blue-600 transition-colors">TIN TỨC</a></li>
+                    <li><a href="contact.html" class="text-gray-700 hover:text-blue-600 transition-colors">LIÊN HỆ</a></li>
+                    <li><a href="loyalty.html" class="text-gray-700 hover:text-blue-600 transition-colors">VÍ TÍCH ĐIỂM</a></li>
+                </ul>
+            </div>
+            <div>
+                <button class="bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition-colors shadow-md">
+                    HƯỚNG DẪN ĐẶT VÉ
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto mt-8 max-w-6xl px-4">
+        <h1 class="text-4xl font-bold text-blue-700 mb-8 text-center">DỊCH VỤ MEL BELL</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Dịch vụ 1: Vận chuyển -->
+            <div id="van-chuyen" class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100 hover:shadow-xl transition-shadow">
+                <h2 class="text-2xl font-semibold text-blue-600">Vận Chuyển</h2>
+                <p class="text-gray-600 mt-2">Dịch vụ vận chuyển nhanh chóng, an toàn trên toàn quốc.</p>
+                <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Tìm hiểu thêm
+                </button>
+            </div>
+
+            <!-- Dịch vụ 2: Đặt vé online -->
+            <div id="dat-ve" class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100 hover:shadow-xl transition-shadow">
+                <h2 class="text-2xl font-semibold text-blue-600">Đặt Vé Online</h2>
+                <p class="text-gray-600 mt-2">Đặt vé dễ dàng, nhận ưu đãi hấp dẫn qua ứng dụng.</p>
+                <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Đặt ngay
+                </button>
+            </div>
+
+            <!-- Dịch vụ 3: Hỗ trợ -->
+            <div id="ho-tro" class="bg-white p-6 rounded-xl shadow-lg border-2 border-blue-100 hover:shadow-xl transition-shadow">
+                <h2 class="text-2xl font-semibold text-blue-600">Hỗ Trợ Khách Hàng</h2>
+                <p class="text-gray-600 mt-2">Tổng đài 24/7, hỗ trợ nhanh chóng mọi vấn đề.</p>
+                <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                    Liên hệ
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="Index.html" class="text-blue-600 hover:text-blue-800 underline">Quay lại Trang Chủ</a>
+        </div>
+    </main>
+    
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-6 mt-12">
+        <div class="container mx-auto text-center max-w-6xl">
+            <p class="text-sm">© 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam</p>
+            <div class="flex justify-center space-x-6 mt-4 text-sm">
+                <a href="#" class="hover:text-blue-200 transition-colors">Điều Khoản</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Chính Sách</a>
+                <a href="#" class="hover:text-blue-200 transition-colors">Liên Hệ</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

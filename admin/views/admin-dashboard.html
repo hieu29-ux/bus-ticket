@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Bảng Điều Khiển</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* Thanh bên dọc */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 250px;
+            background-color: #1E3A8A;
+            color: white;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .sidebar img {
+            margin: 0 auto 20px;
+            display: block;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            padding: 15px 20px;
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+        .sidebar li:hover {
+            background-color: #3B82F6;
+        }
+        .sidebar li.active {
+            background-color: #3B82F6;
+            font-weight: bold;
+        }
+        /* Nội dung chính */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            background-color: #F3F4F6;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        /* Thẻ thông tin */
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card h2 {
+            color: #1E3A8A;
+        }
+        /* Bảng */
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        th {
+            background-color: #1E3A8A;
+            color: white;
+        }
+        tr:hover {
+            background-color: #E5E7EB;
+        }
+        .action-buttons button {
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+        .action-buttons button.delete-btn {
+            background-color: #EF4444;
+        }
+        .action-buttons button.delete-btn:hover {
+            background-color: #DC2626;
+        }
+        .action-buttons button.edit-btn {
+            background-color: #FBBF24;
+        }
+        .action-buttons button.edit-btn:hover {
+            background-color: #F59E0B;
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+        /* Các phần nội dung */
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        /* Chân trang */
+        footer {
+            background-color: #1E3A8A;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-left: 250px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Thanh bên dọc bên trái -->
+    <aside class="sidebar">
+        <img src="/images/logo.png" alt="Mel Bell Logo" class="h-12">
+        <ul>
+            <li data-section="dashboard" class="active">Bảng Điều Khiển</li>
+            <li data-section="trips">Chuyến Xe</li>
+            <li data-section="tickets">Vé</li>
+            <li data-section="users">Người Dùng</li>
+            <li data-section="contacts">Nhận Phiếu Contact</li>
+            <li data-section="routes">Tuyến Xe</li>
+            <li onclick="logout()">Đăng Xuất</li>
+        </ul>
+    </aside>
+
+    <!-- Nội dung chính -->
+    <main class="main-content">
+        <!-- Phần Bảng Điều Khiển -->
+        <div id="dashboard-section" class="content-section active">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">BẢNG ĐIỀU KHIỂN QUẢN TRỊ</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card p-6 text-center">
+                    <h2 class="text-xl font-semibold mb-2">Quản Lý Chuyến Xe</h2>
+                    <p class="text-gray-600">Thêm, sửa, xóa các chuyến xe</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <h2 class="text-xl font-semibold mb-2">Quản Lý Vé</h2>
+                    <p class="text-gray-600">Xem và hủy vé đã đặt</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <h2 class="text-xl font-semibold mb-2">Quản Lý Người Dùng</h2>
+                    <p class="text-gray-600">Xem và xóa người dùng</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <h2 class="text-xl font-semibold mb-2">Quản Lý Contact</h2>
+                    <p class="text-gray-600">Xem và quản lý phiếu liên hệ</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <h2 class="text-xl font-semibold mb-2">Quản Lý Tuyến Xe</h2>
+                    <p class="text-gray-600">Thêm, sửa, xóa các tuyến xe</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần Chuyến Xe -->
+        <div id="trips-section" class="content-section">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">QUẢN LÝ CHUYẾN XE</h1>
+            <div class="mb-6 text-center">
+                <button id="add-trip-btn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                    Thêm Chuyến Xe Mới
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Điểm Đi</th>
+                            <th>Điểm Đến</th>
+                            <th>Ngày</th>
+                            <th>Giờ Đi</th>
+                            <th>Giờ Đến</th>
+                            <th>Tổng Ghế</th>
+                            <th>Ghế Trống</th>
+                            <th>Giá Vé</th>
+                            <th>Loại Xe</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trips-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Phần Vé -->
+        <div id="tickets-section" class="content-section">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">QUẢN LÝ VÉ</h1>
+            <div class="mb-6 text-center">
+                <button id="add-ticket-btn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                    Thêm Vé Mới
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr>
+                            <th>ID Vé</th>
+                            <th>Người Dùng</th>
+                            <th>Chuyến Xe</th>
+                            <th>Số Ghế</th>
+                            <th>Trạng Thái</th>
+                            <th>Tổng Giá</th>
+                            <th>Ngày Đặt</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tickets-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Phần Người Dùng -->
+        <div id="users-section" class="content-section">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">QUẢN LÝ NGƯỜI DÙNG</h1>
+            <div class="mb-6 text-center">
+                <button id="add-user-btn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                    Thêm Người Dùng Mới
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Email</th>
+                            <th>Vai Trò</th>
+                            <th>Ngày Tạo</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Phần Nhận Phiếu Contact -->
+        <div id="contacts-section" class="content-section">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">QUẢN LÝ PHIẾU CONTACT</h1>
+            <div class="mb-6 text-center">
+                <!-- Không cần nút thêm vì phiếu contact chỉ xem và xóa -->
+            </div>
+            <div class="table-container">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Email</th>
+                            <th>Thông Điệp</th>
+                            <th>Ngày Gửi</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contacts-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Phần Tuyến Xe -->
+        <div id="routes-section" class="content-section">
+            <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">QUẢN LÝ TUYẾN XE</h1>
+            <div class="mb-6 text-center">
+                <button id="add-route-btn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                    Thêm Tuyến Xe Mới
+                </button>
+            </div>
+            <div class="table-container">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr>
+                            <th>Điểm Đi</th>
+                            <th>Điểm Đến</th>
+                            <th>Khoảng Cách (km)</th>
+                            <th>Thời Gian Dự Kiến</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="routes-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Modal thêm/sửa chuyến xe -->
+        <div id="trip-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2 id="modal-title" class="text-2xl font-bold text-gray-800 mb-4">Thêm Chuyến Xe</h2>
+                <form id="trip-form">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Điểm Đi</label>
+                            <select id="fromLocation" name="fromLocation" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                                <option value="">Chọn điểm đi</option>
+                                <option>Hà Nội</option>
+                                <option>Hồ Chí Minh</option>
+                                <option>Đà Nẵng</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Điểm Đến</label>
+                            <select id="toLocation" name="toLocation" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                                <option value="">Chọn điểm đến</option>
+                                <option>Hà Nội</option>
+                                <option>Hồ Chí Minh</option>
+                                <option>Đà Nẵng</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Ngày</label>
+                            <input type="date" id="date" name="date" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Giờ Đi</label>
+                            <input type="time" id="departureTime" name="departureTime" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Giờ Đến</label>
+                            <input type="time" id="arrivalTime" name="arrivalTime" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Tổng Ghế</label>
+                            <input type="number" id="totalSeats" name="totalSeats" min="1" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Ghế Trống</label>
+                            <input type="number" id="availableSeats" name="availableSeats" min="0" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Giá Vé</label>
+                            <input type="number" id="price" name="price" min="0" step="1000" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Loại Xe</label>
+                            <select id="busType" name="busType" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                                <option value="">Chọn loại xe</option>
+                                <option value="vip">Limousine 9 chỗ</option>
+                                <option value="thaco">Thaco 29 chỗ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="hidden" id="trip-id" name="tripId">
+                    <div class="mt-6 text-center">
+                        <button type="submit" id="submit-trip-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Lưu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal thêm/sửa vé -->
+        <div id="ticket-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2 id="ticket-modal-title" class="text-2xl font-bold text-gray-800 mb-4">Thêm Vé</h2>
+                <form id="ticket-form">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">ID Người Dùng</label>
+                            <input type="text" id="userId" name="userId" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">ID Chuyến Xe</label>
+                            <input type="text" id="tripId" name="tripId" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Số Ghế</label>
+                            <input type="number" id="seatNumber" name="seatNumber" min="1" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Trạng Thái</label>
+                            <select id="status" name="status" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                                <option value="pending">Chờ xử lý</option>
+                                <option value="confirmed">Đã xác nhận</option>
+                                <option value="canceled">Đã hủy</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Tổng Giá</label>
+                            <input type="number" id="totalPrice" name="totalPrice" min="0" step="1000" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Ngày Đặt</label>
+                            <input type="date" id="bookingDate" name="bookingDate" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                    </div>
+                    <input type="hidden" id="ticket-id" name="ticketId">
+                    <div class="mt-6 text-center">
+                        <button type="submit" id="submit-ticket-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Lưu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal thêm/sửa người dùng -->
+        <div id="user-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2 id="user-modal-title" class="text-2xl font-bold text-gray-800 mb-4">Thêm Người Dùng</h2>
+                <form id="user-form">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Tên</label>
+                            <input type="text" id="name" name="name" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" name="email" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Mật khẩu</label>
+                            <input type="password" id="password" name="password" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Vai Trò</label>
+                            <select id="role" name="role" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                                <option value="user">Người dùng</option>
+                                <option value="admin">Quản trị viên</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="hidden" id="user-id" name="userId">
+                    <div class="mt-6 text-center">
+                        <button type="submit" id="submit-user-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Lưu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal thêm/sửa tuyến xe -->
+        <div id="route-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2 id="route-modal-title" class="text-2xl font-bold text-gray-800 mb-4">Thêm Tuyến Xe</h2>
+                <form id="route-form">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Điểm Đi</label>
+                            <select id="route-fromLocation" name="fromLocation" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                                <option value="">Chọn điểm đi</option>
+                                <option>Hà Nội</option>
+                                <option>Hồ Chí Minh</option>
+                                <option>Đà Nẵng</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Điểm Đến</label>
+                            <select id="route-toLocation" name="toLocation" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                                <option value="">Chọn điểm đến</option>
+                                <option>Hà Nội</option>
+                                <option>Hồ Chí Minh</option>
+                                <option>Đà Nẵng</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Khoảng Cách (km)</label>
+                            <input type="number" id="distance" name="distance" min="1" step="1" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Thời Gian Dự Kiến (giờ)</label>
+                            <input type="number" id="estimatedTime" name="estimatedTime" min="1" step="0.5" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                        </div>
+                    </div>
+                    <input type="hidden" id="route-id" name="routeId">
+                    <div class="mt-6 text-center">
+                        <button type="submit" id="submit-route-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Lưu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal xác nhận hủy -->
+        <div id="confirm-cancel-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2 id="confirm-cancel-title" class="text-2xl font-bold text-gray-800 mb-4">Xác nhận hủy</h2>
+                <p id="confirm-cancel-message" class="mb-4">Bạn có chắc muốn hủy?</p>
+                <div class="text-center">
+                    <button id="confirm-cancel-btn" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors mr-4">Xác nhận</button>
+                    <button id="cancel-modal-btn" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors">Hủy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal đăng nhập (khi token hết hạn) -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Đăng Nhập Lại</h2>
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" id="login-email" name="email" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Mật khẩu</label>
+                        <input type="password" id="login-password" name="password" class="w-full border-2 border-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-300 transition-all">
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Đăng Nhập
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chân trang -->
+    <footer>
+        <p class="text-sm">© 2024 Mel Bell - Đơn vị vận chuyển hàng đầu Việt Nam</p>
+    </footer>
+
+    <script>
+        // Khởi tạo dữ liệu toàn cục
+        let currentTrips = [];
+        let currentTickets = [];
+        let currentUsers = [];
+        let currentContacts = [];
+        let currentRoutes = [];
+
+        // Hàm hiển thị thông báo
+        function showMessage(message, type) {
+            const statusMessage = document.createElement('div');
+            statusMessage.textContent = message;
+            statusMessage.classList.add('mt-4', 'p-3', 'rounded-lg', 'text-center', 'mx-auto', 'max-w-md');
+            switch (type) {
+                case 'error':
+                    statusMessage.classList.add('bg-red-100', 'text-red-700');
+                    break;
+                case 'success':
+                    statusMessage.classList.add('bg-green-100', 'text-green-700');
+                    break;
+                case 'info':
+                default:
+                    statusMessage.classList.add('bg-blue-100', 'text-blue-700');
+                    break;
+            }
+            document.querySelector('.main-content').prepend(statusMessage);
+            setTimeout(() => statusMessage.remove(), 3000);
+        }
+
+        // Kiểm tra token và tải dữ liệu ban đầu
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                await Promise.all([
+                    fetchTrips(),
+                    fetchTickets(),
+                    fetchUsers(),
+                    fetchContacts(),
+                    fetchRoutes()
+                ]);
+                setupSidebar();
+                setupModal();
+            } catch (error) {
+                showMessage('Lỗi khi tải dữ liệu ban đầu: ' + error.message, 'error');
+            }
+        });
+
+        // Hàm hiển thị modal đăng nhập
+        function showLoginModal() {
+            const modal = document.getElementById('login-modal');
+            const closeBtn = modal.getElementsByClassName('close')[0];
+            modal.style.display = 'block';
+
+            closeBtn.onclick = () => {
+                modal.style.display = 'none';
+                showMessage('Bạn cần đăng nhập để tiếp tục!', 'error');
+            };
+
+            const loginForm = document.getElementById('login-form');
+            loginForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                if (!email || !password) {
+                    showMessage('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('http://localhost:3001/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await response.json();
+                    if (response.ok) {
+                        localStorage.setItem('token', data.token);
+                        showMessage('Đăng nhập thành công!', 'success');
+                        modal.style.display = 'none';
+                        await Promise.all([
+                            fetchTrips(),
+                            fetchTickets(),
+                            fetchUsers(),
+                            fetchContacts(),
+                            fetchRoutes()
+                        ]);
+                    } else {
+                        showMessage(data.error || 'Đăng nhập thất bại!', 'error');
+                    }
+                } catch (error) {
+                    showMessage('Lỗi kết nối: ' + error.message, 'error');
+                }
+            };
+        }
+
+        // Hàm thiết lập sidebar
+        function setupSidebar() {
+            const sidebarItems = document.querySelectorAll('.sidebar li[data-section]');
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', async (e) => {
+                    e.preventDefault();
+
+                    sidebarItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+
+                    const sectionId = item.getAttribute('data-section') + '-section';
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        section.classList.add('active');
+                        try {
+                            if (sectionId === 'trips-section') await fetchTrips();
+                            else if (sectionId === 'tickets-section') await fetchTickets();
+                            else if (sectionId === 'users-section') await fetchUsers();
+                            else if (sectionId === 'contacts-section') await fetchContacts();
+                            else if (sectionId === 'routes-section') await fetchRoutes();
+                        } catch (error) {
+                            showMessage('Lỗi khi tải dữ liệu: ' + error.message, 'error');
+                        }
+                    } else {
+                        showMessage('Không tìm thấy phần nội dung: ' + sectionId, 'error');
+                    }
+                });
+            });
+        }
+
+        // Hàm xử lý lỗi API
+        function handleApiError(response, data) {
+            if (response.status === 401) {
+                showMessage('Token không hợp lệ hoặc đã hết hạn! Vui lòng đăng nhập lại.', 'error');
+                localStorage.removeItem('token');
+                showLoginModal();
+            } else {
+                showMessage(`Lỗi: ${data.error || 'Không thể thực hiện yêu cầu'} (Mã lỗi: ${response.status})`, 'error');
+            }
+        }
+
+        // Quản lý Chuyến Xe
+        async function fetchTrips() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/trips', {
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    currentTrips = data;
+                    displayTrips(data);
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối khi tải chuyến xe: ' + error.message, 'error');
+            }
+        }
+
+        function displayTrips(trips) {
+            const tableBody = document.getElementById('trips-table-body');
+            tableBody.innerHTML = '';
+            if (!trips || trips.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="10" class="text-center py-4">Không có dữ liệu</td></tr>';
+                return;
+            }
+            trips.forEach(trip => {
+                const departureTime = new Date(trip.departureTime).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                const arrivalTime = new Date(trip.arrivalTime).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                const date = new Date(trip.date).toLocaleDateString('vi-VN');
+                const busTypeDisplay = trip.busType === 'vip' ? 'Limousine 9 chỗ' : 'Thaco 29 chỗ';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${trip.fromLocation || 'N/A'}</td>
+                    <td>${trip.toLocation || 'N/A'}</td>
+                    <td>${date || 'N/A'}</td>
+                    <td>${departureTime || 'N/A'}</td>
+                    <td>${arrivalTime || 'N/A'}</td>
+                    <td>${trip.totalSeats || 0}</td>
+                    <td>${trip.availableSeats || 0}</td>
+                    <td>${(trip.price || 0).toLocaleString('vi-VN')} đ</td>
+                    <td>${busTypeDisplay || 'N/A'}</td>
+                    <td class="action-buttons">
+                        <button onclick="editTrip('${trip._id}')" class="edit-btn text-white">Sửa</button>
+                        <button onclick="deleteTrip('${trip._id}')" class="delete-btn text-white">Xóa</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function addOrUpdateTrip(tripData, tripId = null) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            const url = tripId ? `http://localhost:3001/api/admin/trips/${tripId}` : 'http://localhost:3001/api/admin/trips';
+            const method = tripId ? 'PUT' : 'POST';
+            try {
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(tripData)
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage(`Thao tác thành công!`, 'success');
+                    await fetchTrips();
+                    document.getElementById('trip-modal').style.display = 'none';
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function editTrip(tripId) {
+            const trip = currentTrips.find(t => t._id === tripId);
+            if (!trip) {
+                showMessage('Không tìm thấy chuyến xe!', 'error');
+                return;
+            }
+
+            const modal = document.getElementById('trip-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const submitBtn = document.getElementById('submit-trip-btn');
+
+            modalTitle.textContent = 'Sửa Chuyến Xe';
+            submitBtn.textContent = 'Cập Nhật';
+            document.getElementById('trip-id').value = trip._id;
+            document.getElementById('fromLocation').value = trip.fromLocation || '';
+            document.getElementById('toLocation').value = trip.toLocation || '';
+            document.getElementById('date').value = trip.date ? new Date(trip.date).toISOString().split('T')[0] : '';
+            document.getElementById('departureTime').value = trip.departureTime ? new Date(trip.departureTime).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+            document.getElementById('arrivalTime').value = trip.arrivalTime ? new Date(trip.arrivalTime).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+            document.getElementById('totalSeats').value = trip.totalSeats || '';
+            document.getElementById('availableSeats').value = trip.availableSeats || '';
+            document.getElementById('price').value = trip.price || '';
+            document.getElementById('busType').value = trip.busType || '';
+            modal.style.display = 'block';
+        }
+
+        async function deleteTrip(tripId) {
+            if (!confirm('Bạn có chắc muốn xóa chuyến xe này?')) return;
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/admin/trips/${tripId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage('Xóa chuyến xe thành công!', 'success');
+                    await fetchTrips();
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        // Quản lý Vé
+        async function fetchTickets() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/tickets', {
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    currentTickets = data;
+                    displayTickets(data);
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối khi tải vé: ' + error.message, 'error');
+            }
+        }
+
+        function displayTickets(tickets) {
+            const tableBody = document.getElementById('tickets-table-body');
+            tableBody.innerHTML = '';
+            if (!tickets || tickets.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="8" class="text-center py-4">Không có dữ liệu</td></tr>';
+                return;
+            }
+            tickets.forEach(ticket => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${ticket._id || 'N/A'}</td>
+                    <td>${ticket.user?.name || 'N/A'}</td>
+                    <td>${(ticket.trip?.fromLocation || 'N/A') + ' - ' + (ticket.trip?.toLocation || 'N/A')}</td>
+                    <td>${ticket.seatNumber || 'N/A'}</td>
+                    <td>${ticket.status || 'N/A'}</td>
+                    <td>${(ticket.totalPrice || 0).toLocaleString('vi-VN')} đ</td>
+                    <td>${ticket.bookingDate ? new Date(ticket.bookingDate).toLocaleDateString('vi-VN') : 'N/A'}</td>
+                    <td class="action-buttons">
+                        <button onclick="editTicket('${ticket._id}')" class="edit-btn text-white">Sửa</button>
+                        <button onclick="showConfirmCancelModal('ticket', '${ticket._id}')" class="delete-btn text-white">Hủy</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function addOrUpdateTicket(ticketData, ticketId = null) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            const url = ticketId ? `http://localhost:3001/api/admin/tickets/${ticketId}` : 'http://localhost:3001/api/admin/tickets';
+            const method = ticketId ? 'PUT' : 'POST';
+            try {
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(ticketData)
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage(`Thao tác thành công!`, 'success');
+                    await fetchTickets();
+                    document.getElementById('ticket-modal').style.display = 'none';
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function editTicket(ticketId) {
+            const ticket = currentTickets.find(t => t._id === ticketId);
+            if (!ticket) {
+                showMessage('Không tìm thấy vé!', 'error');
+                return;
+            }
+
+            const modal = document.getElementById('ticket-modal');
+            const modalTitle = document.getElementById('ticket-modal-title');
+            const submitBtn = document.getElementById('submit-ticket-btn');
+
+            modalTitle.textContent = 'Sửa Vé';
+            submitBtn.textContent = 'Cập Nhật';
+            document.getElementById('ticket-id').value = ticket._id || '';
+            document.getElementById('userId').value = ticket.userId || '';
+            document.getElementById('tripId').value = ticket.tripId || '';
+            document.getElementById('seatNumber').value = ticket.seatNumber || '';
+            document.getElementById('status').value = ticket.status || 'pending';
+            document.getElementById('totalPrice').value = ticket.totalPrice || '';
+            document.getElementById('bookingDate').value = ticket.bookingDate ? new Date(ticket.bookingDate).toISOString().split('T')[0] : '';
+            modal.style.display = 'block';
+        }
+
+        async function cancelTicket(ticketId) {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        showLoginModal();
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://localhost:3001/api/admin/tickets/${ticketId}/cancel`, {
+            method: 'PUT',
+            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+        });
+        const data = await response.json();
+        if (response.ok) {
+            showMessage('Hủy và xóa vé thành công! Số ghế trống đã được cập nhật.', 'success');
+            await fetchTickets(); // Cập nhật lại danh sách vé
+            document.getElementById('confirm-cancel-modal').style.display = 'none';
+        } else {
+            handleApiError(response, data);
+        }
+    } catch (error) {
+        showMessage('Lỗi kết nối: ' + error.message, 'error');
+    }
+}
+
+        // Quản lý Người Dùng
+        async function fetchUsers() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/users', {
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    currentUsers = data;
+                    displayUsers(data);
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối khi tải người dùng: ' + error.message, 'error');
+            }
+        }
+
+        function displayUsers(users) {
+            const tableBody = document.getElementById('users-table-body');
+            tableBody.innerHTML = '';
+            if (!users || users.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center py-4">Không có dữ liệu</td></tr>';
+                return;
+            }
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user._id || 'N/A'}</td>
+                    <td>${user.name || 'N/A'}</td>
+                    <td>${user.email || 'N/A'}</td>
+                    <td>${user.role || 'N/A'}</td>
+                    <td>${user.createdAt ? new Date(user.createdAt).toLocaleDateString('vi-VN') : 'N/A'}</td>
+                    <td class="action-buttons">
+                        <button onclick="editUser('${user._id}')" class="edit-btn text-white">Sửa</button>
+                        <button onclick="deleteUser('${user._id}')" class="delete-btn text-white">Xóa</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function addOrUpdateUser(userData, userId = null) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            const url = userId ? `http://localhost:3001/api/admin/users/${userId}` : 'http://localhost:3001/api/admin/users';
+            const method = userId ? 'PUT' : 'POST';
+            try {
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage(`Thao tác thành công!`, 'success');
+                    await fetchUsers();
+                    document.getElementById('user-modal').style.display = 'none';
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function editUser(userId) {
+            const user = currentUsers.find(u => u._id === userId);
+            if (!user) {
+                showMessage('Không tìm thấy người dùng!', 'error');
+                return;
+            }
+
+            const modal = document.getElementById('user-modal');
+            const modalTitle = document.getElementById('user-modal-title');
+            const submitBtn = document.getElementById('submit-user-btn');
+
+            modalTitle.textContent = 'Sửa Người Dùng';
+            submitBtn.textContent = 'Cập Nhật';
+            document.getElementById('user-id').value = user._id || '';
+            document.getElementById('name').value = user.name || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('password').value = ''; // Không hiển thị mật khẩu cũ
+            document.getElementById('role').value = user.role || 'user';
+            modal.style.display = 'block';
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Bạn có chắc muốn xóa người dùng này?')) return;
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage('Xóa người dùng thành công!', 'success');
+                    await fetchUsers();
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        // Quản lý Contact
+        async function fetchContacts() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/contacts', {
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    currentContacts = data;
+                    displayContacts(data);
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối khi tải phiếu contact: ' + error.message, 'error');
+            }
+        }
+
+        function displayContacts(contacts) {
+            const tableBody = document.getElementById('contacts-table-body');
+            tableBody.innerHTML = '';
+            if (!contacts || contacts.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center py-4">Không có dữ liệu</td></tr>';
+                return;
+            }
+            contacts.forEach(contact => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${contact._id || 'N/A'}</td>
+                    <td>${contact.name || 'N/A'}</td>
+                    <td>${contact.email || 'N/A'}</td>
+                    <td>${contact.message || 'N/A'}</td>
+                    <td>${contact.createdAt ? new Date(contact.createdAt).toLocaleDateString('vi-VN') : 'N/A'}</td>
+                    <td class="action-buttons">
+                        <button onclick="deleteContact('${contact._id}')" class="delete-btn text-white">Xóa</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function deleteContact(contactId) {
+            if (!confirm('Bạn có chắc muốn xóa phiếu contact này?')) return;
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/admin/contacts/${contactId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage('Xóa phiếu contact thành công!', 'success');
+                    await fetchContacts();
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        // Quản lý Tuyến Xe
+        async function fetchRoutes() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3001/api/admin/routes', {
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    currentRoutes = data;
+                    displayRoutes(data);
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối khi tải tuyến xe: ' + error.message, 'error');
+            }
+        }
+
+        function displayRoutes(routes) {
+            const tableBody = document.getElementById('routes-table-body');
+            tableBody.innerHTML = '';
+            if (!routes || routes.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" class="text-center py-4">Không có dữ liệu</td></tr>';
+                return;
+            }
+            routes.forEach(route => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${route.fromLocation || 'N/A'}</td>
+                    <td>${route.toLocation || 'N/A'}</td>
+                    <td>${route.distance || 'N/A'} km</td>
+                    <td>${route.estimatedTime || 'N/A'} giờ</td>
+                    <td class="action-buttons">
+                        <button onclick="editRoute('${route._id}')" class="edit-btn text-white">Sửa</button>
+                        <button onclick="deleteRoute('${route._id}')" class="delete-btn text-white">Xóa</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function addOrUpdateRoute(routeData, routeId = null) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            const url = routeId ? `http://localhost:3001/api/admin/routes/${routeId}` : 'http://localhost:3001/api/admin/routes';
+            const method = routeId ? 'PUT' : 'POST';
+            try {
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(routeData)
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage(`Thao tác thành công!`, 'success');
+                    await fetchRoutes();
+                    document.getElementById('route-modal').style.display = 'none';
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function editRoute(routeId) {
+            const route = currentRoutes.find(r => r._id === routeId);
+            if (!route) {
+                showMessage('Không tìm thấy tuyến xe!', 'error');
+                return;
+            }
+
+            const modal = document.getElementById('route-modal');
+            const modalTitle = document.getElementById('route-modal-title');
+            const submitBtn = document.getElementById('submit-route-btn');
+
+            modalTitle.textContent = 'Sửa Tuyến Xe';
+            submitBtn.textContent = 'Cập Nhật';
+            document.getElementById('route-id').value = route._id || '';
+            document.getElementById('route-fromLocation').value = route.fromLocation || '';
+            document.getElementById('route-toLocation').value = route.toLocation || '';
+            document.getElementById('distance').value = route.distance || '';
+            document.getElementById('estimatedTime').value = route.estimatedTime || '';
+            modal.style.display = 'block';
+        }
+
+        async function deleteRoute(routeId) {
+            if (!confirm('Bạn có chắc muốn xóa tuyến xe này?')) return;
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showLoginModal();
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/admin/routes/${routeId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage('Xóa tuyến xe thành công!', 'success');
+                    await fetchRoutes();
+                } else {
+                    handleApiError(response, data);
+                }
+            } catch (error) {
+                showMessage('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        // Hiển thị modal xác nhận hủy
+        function showConfirmCancelModal(type, id) {
+            const modal = document.getElementById('confirm-cancel-modal');
+            const message = document.getElementById('confirm-cancel-message');
+            const confirmBtn = document.getElementById('confirm-cancel-btn');
+
+            message.textContent = `Bạn có chắc muốn hủy ${type === 'ticket' ? 'vé' : 'đặt vé'} này?`;
+            confirmBtn.onclick = async () => {
+                if (type === 'ticket') await cancelTicket(id);
+                modal.style.display = 'none';
+            };
+            modal.style.display = 'block';
+        }
+
+        // Đăng xuất
+        function logout() {
+            if (confirm('Bạn có chắc muốn đăng xuất?')) {
+                localStorage.removeItem('token');
+                showMessage('Đã đăng xuất thành công!', 'success');
+                showLoginModal();
+            }
+        }
+
+        // Thiết lập modal
+        function setupModal() {
+            // Modal Chuyến Xe
+            const tripModal = document.getElementById('trip-modal');
+            const addTripBtn = document.getElementById('add-trip-btn');
+            const tripCloseBtn = tripModal.getElementsByClassName('close')[0];
+            const tripForm = document.getElementById('trip-form');
+            const tripModalTitle = document.getElementById('modal-title');
+            const submitTripBtn = document.getElementById('submit-trip-btn');
+
+            addTripBtn.onclick = () => {
+                tripModalTitle.textContent = 'Thêm Chuyến Xe';
+                submitTripBtn.textContent = 'Thêm';
+                tripForm.reset();
+                document.getElementById('trip-id').value = '';
+                tripModal.style.display = 'block';
+            };
+
+            tripCloseBtn.onclick = () => (tripModal.style.display = 'none');
+            window.onclick = (event) => {
+                if (event.target === tripModal) tripModal.style.display = 'none';
+                if (event.target === ticketModal) ticketModal.style.display = 'none';
+                if (event.target === userModal) userModal.style.display = 'none';
+                if (event.target === routeModal) routeModal.style.display = 'none';
+                if (event.target === confirmCancelModal) confirmCancelModal.style.display = 'none';
+                if (event.target === loginModal) loginModal.style.display = 'none';
+            };
+
+            tripForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const tripId = document.getElementById('trip-id').value;
+                const fromLocation = document.getElementById('fromLocation').value;
+                const toLocation = document.getElementById('toLocation').value;
+                const date = document.getElementById('date').value;
+                const departureTime = document.getElementById('departureTime').value;
+                const arrivalTime = document.getElementById('arrivalTime').value;
+                const totalSeats = parseInt(document.getElementById('totalSeats').value);
+                const availableSeats = parseInt(document.getElementById('availableSeats').value);
+                const price = parseInt(document.getElementById('price').value);
+                const busType = document.getElementById('busType').value;
+
+                if (!fromLocation || !toLocation || !date || !departureTime || !arrivalTime || !totalSeats || !availableSeats || !price || !busType) {
+                    showMessage('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+                if (availableSeats > totalSeats) {
+                    showMessage('Số ghế trống không thể lớn hơn tổng số ghế!', 'error');
+                    return;
+                }
+                const departureDateTime = new Date(`${date}T${departureTime}:00`);
+                const arrivalDateTime = new Date(`${date}T${arrivalTime}:00`);
+                if (arrivalDateTime <= departureDateTime) {
+                    showMessage('Giờ đến phải sau giờ đi!', 'error');
+                    return;
+                }
+
+                const tripData = { fromLocation, toLocation, date: new Date(date), departureTime, arrivalTime, totalSeats, availableSeats, price, busType, bookedSeats: [] };
+                await addOrUpdateTrip(tripData, tripId);
+            };
+
+            // Modal Vé
+            const ticketModal = document.getElementById('ticket-modal');
+            const addTicketBtn = document.getElementById('add-ticket-btn');
+            const ticketCloseBtn = ticketModal.getElementsByClassName('close')[0];
+            const ticketForm = document.getElementById('ticket-form');
+            const ticketModalTitle = document.getElementById('ticket-modal-title');
+            const submitTicketBtn = document.getElementById('submit-ticket-btn');
+
+            addTicketBtn.onclick = () => {
+                ticketModalTitle.textContent = 'Thêm Vé';
+                submitTicketBtn.textContent = 'Thêm';
+                ticketForm.reset();
+                document.getElementById('ticket-id').value = '';
+                ticketModal.style.display = 'block';
+            };
+
+            ticketCloseBtn.onclick = () => (ticketModal.style.display = 'none');
+
+            ticketForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const ticketId = document.getElementById('ticket-id').value;
+                const userId = document.getElementById('userId').value;
+                const tripId = document.getElementById('tripId').value;
+                const seatNumber = parseInt(document.getElementById('seatNumber').value);
+                const status = document.getElementById('status').value;
+                const totalPrice = parseInt(document.getElementById('totalPrice').value);
+                const bookingDate = document.getElementById('bookingDate').value;
+
+                if (!userId || !tripId || !seatNumber || !status || !totalPrice || !bookingDate) {
+                    showMessage('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+
+                const ticketData = { userId, tripId, seatNumber, status, totalPrice, bookingDate: new Date(bookingDate) };
+                await addOrUpdateTicket(ticketData, ticketId);
+            };
+
+            // Modal Người Dùng
+            const userModal = document.getElementById('user-modal');
+            const addUserBtn = document.getElementById('add-user-btn');
+            const userCloseBtn = userModal.getElementsByClassName('close')[0];
+            const userForm = document.getElementById('user-form');
+            const userModalTitle = document.getElementById('user-modal-title');
+            const submitUserBtn = document.getElementById('submit-user-btn');
+
+            addUserBtn.onclick = () => {
+                userModalTitle.textContent = 'Thêm Người Dùng';
+                submitUserBtn.textContent = 'Thêm';
+                userForm.reset();
+                document.getElementById('user-id').value = '';
+                userModal.style.display = 'block';
+            };
+
+            userCloseBtn.onclick = () => (userModal.style.display = 'none');
+
+            userForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const userId = document.getElementById('user-id').value;
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const role = document.getElementById('role').value;
+
+                if (!name || !email || !role || (!userId && !password)) {
+                    showMessage('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+
+                const userData = { name, email, role };
+                if (password) userData.password = password;
+                await addOrUpdateUser(userData, userId);
+            };
+
+            // Modal Tuyến Xe
+            const routeModal = document.getElementById('route-modal');
+            const addRouteBtn = document.getElementById('add-route-btn');
+            const routeCloseBtn = routeModal.getElementsByClassName('close')[0];
+            const routeForm = document.getElementById('route-form');
+            const routeModalTitle = document.getElementById('route-modal-title');
+            const submitRouteBtn = document.getElementById('submit-route-btn');
+
+            addRouteBtn.onclick = () => {
+                routeModalTitle.textContent = 'Thêm Tuyến Xe';
+                submitRouteBtn.textContent = 'Thêm';
+                routeForm.reset();
+                document.getElementById('route-id').value = '';
+                routeModal.style.display = 'block';
+            };
+
+            routeCloseBtn.onclick = () => (routeModal.style.display = 'none');
+
+            routeForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const routeId = document.getElementById('route-id').value;
+                const fromLocation = document.getElementById('route-fromLocation').value;
+                const toLocation = document.getElementById('route-toLocation').value;
+                const distance = parseInt(document.getElementById('distance').value);
+                const estimatedTime = parseFloat(document.getElementById('estimatedTime').value);
+
+                if (!fromLocation || !toLocation || !distance || !estimatedTime) {
+                    showMessage('Vui lòng điền đầy đủ thông tin!', 'error');
+                    return;
+                }
+
+                const routeData = { fromLocation, toLocation, distance, estimatedTime };
+                await addOrUpdateRoute(routeData, routeId);
+            };
+
+            // Modal Xác nhận Hủy
+            const confirmCancelModal = document.getElementById('confirm-cancel-modal');
+            const confirmCancelCloseBtn = confirmCancelModal.getElementsByClassName('close')[0];
+            const cancelModalBtn = document.getElementById('cancel-modal-btn');
+
+            confirmCancelCloseBtn.onclick = () => (confirmCancelModal.style.display = 'none');
+            cancelModalBtn.onclick = () => (confirmCancelModal.style.display = 'none');
+        }
+
+        // Ngăn chặn tất cả các hành vi tải lại trang không cần thiết
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'921d67cb8b94bfe5',t:'MTc0MjIyNDEwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
